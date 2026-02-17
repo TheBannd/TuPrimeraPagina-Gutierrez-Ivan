@@ -1,0 +1,21 @@
+{% extends "web/base.html" %}
+
+{% block contenido %}
+<h2>Buscar Autor</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Buscar</button>
+</form>
+
+{% if resultados %}
+    <h3>Resultados:</h3>
+    <ul>
+        {% for autor in resultados %}
+            <li>{{ autor.nombre }} - {{ autor.email }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+{% endblock %}

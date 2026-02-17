@@ -1,0 +1,12 @@
+{% extends "web/base.html" %}
+
+{% block contenido %}
+<h2>Crear Editorial</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Guardar Editorial</button>
+</form>
+
+{% endblock %}
